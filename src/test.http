@@ -1,0 +1,18 @@
+###
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "S",
+  "email": "shaswata.biswas@itobuz.com",
+  "password": "1234"
+}
+
+### Queue stats (counts by state)
+GET http://localhost:3000/auth/queue/stats
+
+### Queue jobs (recent 50)
+GET http://localhost:3000/auth/queue/jobs?start=0&end=49
+
+### Repeatable jobs
+GET http://localhost:3000/auth/queue/repeatable
