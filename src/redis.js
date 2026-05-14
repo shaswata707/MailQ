@@ -1,8 +1,9 @@
-import { Redis } from "ioredis";
+import IORedis from "ioredis";
 
-const redisConnection = new Redis({
-  host: "localhost",
-  port: 6379,
+const REDIS_URL = process.env.REDIS_URL || "redis://127.0.0.1:6379";
+
+const redisConnection = new IORedis(REDIS_URL, {
   maxRetriesPerRequest: null,
 });
+
 export default redisConnection;

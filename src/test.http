@@ -8,11 +8,74 @@ Content-Type: application/json
   "password": "1234"
 }
 
+###
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "shaswata.biswas@itobuz.com",
+  "password": "1234"
+}
+
 ### Queue stats (counts by state)
-GET http://localhost:3000/auth/queue/stats
+GET http://localhost:3000/queue/stats
+x-api-key: PUT_API_KEY_HERE
 
 ### Queue jobs (recent 50)
-GET http://localhost:3000/auth/queue/jobs?start=0&end=49
+GET http://localhost:3000/queue/jobs?start=0&end=49
+x-api-key: PUT_API_KEY_HERE
 
 ### Repeatable jobs
-GET http://localhost:3000/auth/queue/repeatable
+GET http://localhost:3000/queue/repeatable
+x-api-key: PUT_API_KEY_HERE
+
+###
+POST http://localhost:3000/projects
+Content-Type: application/json
+
+{
+  "name": "MailQ Core",
+  "description": "Primary email pipeline",
+  "owner": "PUT_USER_ID_HERE"
+}
+
+### List projects
+GET http://localhost:3000/projects
+
+### List projects by owner
+GET http://localhost:3000/projects?owner=PUT_USER_ID_HERE
+
+### Get project by id
+GET http://localhost:3000/projects/PUT_PROJECT_ID_HERE
+x-api-key: PUT_API_KEY_HERE
+
+### Update project
+PUT http://localhost:3000/projects/PUT_PROJECT_ID_HERE
+Content-Type: application/json
+x-api-key: PUT_API_KEY_HERE
+
+{
+  "name": "MailQ Core Updated",
+  "description": "Updated description",
+  "isActive": true
+}
+
+### Delete project
+DELETE http://localhost:3000/projects/PUT_PROJECT_ID_HERE
+x-api-key: PUT_API_KEY_HERE
+
+### Generate API key for project (7 days expiry)
+POST http://localhost:3000/projects/PUT_PROJECT_ID_HERE/api-key/generate
+Content-Type: application/json
+
+{
+  "name": "Default Project Key"
+}
+
+### Rotate API key for project
+POST http://localhost:3000/projects/PUT_PROJECT_ID_HERE/api-key/generate
+Content-Type: application/json
+
+{
+  "name": "Rotated Project Key"
+}
